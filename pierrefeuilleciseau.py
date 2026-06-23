@@ -1,7 +1,9 @@
 import random
 
 def jouer():
+    score : int = 0
     while True:
+        
         position = input("choisis ta main : | P - Pierre | F - Feuille | C - Ciseaux |: ")
 
         #position2 = position
@@ -22,10 +24,13 @@ def jouer():
             victory = checkvictory(lettres,resultatindex,"P","C",victory,position)
             victory = checkvictory(lettres,resultatindex,"C","F",victory,position)
             victory = checkvictory(lettres,resultatindex,"F","P",victory,position)
+            if victory==2:
+                 score+=1
             
-            printresult(victory,lettresentier,resultatindex,0)
-            printresult(victory,lettresentier,resultatindex,1)
-            printresult(victory,lettresentier,resultatindex,2)
+            printresult(victory,lettresentier,resultatindex,0,score)
+            printresult(victory,lettresentier,resultatindex,1,score)
+            printresult(victory,lettresentier,resultatindex,2,score)
+            
         else : 
             print("Entrez une lettre valide.")
         
@@ -35,10 +40,11 @@ def jouer():
     #pass
 
 
-def printresult(victory,lettresentier,resultatindex,victoryindex) :
+def printresult(victory,lettresentier,resultatindex,victoryindex,score) :
      resultat = ["c'est perdu", "match nul", "c'est gagné"]
      if victory == victoryindex:
-        print(f"L'autre joueur à fait {lettresentier[resultatindex]}, {resultat[victory]}")
+        print(f"L'autre joueur à fait {lettresentier[resultatindex]}, {resultat[victory]} (score : {score})")
+        
 
 def checkvictory(lettres,resultatindex,lettre1,lettre2,basevictory,position) -> int:
     victory = basevictory
